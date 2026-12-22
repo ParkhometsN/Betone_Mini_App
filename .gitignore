@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.fig
+.DS_Store
+.design/
+.private/
+*.tar.gz
+
+.tgcloud/
+__pycache__/
+*.sqlite3

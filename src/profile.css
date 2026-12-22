@@ -1,0 +1,44 @@
+.home.account-screen{background:#101010;padding-bottom:0}
+.account{display:flex;flex-direction:column;min-height:100%;letter-spacing:-.03em}
+.account-top{padding:clamp(28px,6vh,60px) 8% 0;background:#101010;color:#fff;display:flex;flex-direction:column}
+.account-top header{display:flex;align-items:center;justify-content:space-between}
+.account-top header strong{font-size:clamp(54px,16vw,76px);letter-spacing:-.06em;line-height:1;display:flex;align-items:center}
+.account-top header strong:after{content:'';width:.24em;height:.24em;border-radius:50%;background:#f95d09;margin-left:.16em}
+.account-top header span{text-align:right;font-size:clamp(16px,5vw,22px);font-weight:600;text-transform:capitalize;color:#b1b1b1}
+.account-top header small{font-size:inherit;color:#888}
+.account h1{font-size:clamp(21px,6.1vw,32px);font-weight:550;letter-spacing:-.04em;line-height:1.32;color:#919191;margin:clamp(26px,5vh,50px) 0;overflow-wrap:anywhere}
+.account h1 b,.account h1 button{color:#fafafa;font-weight:600;letter-spacing:inherit}
+.account .user-avatar{display:inline-grid;vertical-align:middle;width:1.1em;height:1.1em;font-size:inherit;margin:0 .22em;line-height:1;color:white;background:#f95d09}
+.account .user-avatar img{grid-area:1/1;width:100%;height:100%;min-height:0}
+.account-list{background:#fff;flex:1;border-radius:clamp(32px,9vw,54px) clamp(32px,9vw,54px) 0 0;padding:16px 8% var(--nav-space)}
+.account-list button{display:flex;gap:12px;align-items:center;width:100%;min-height:66px;text-align:left;font-weight:550;letter-spacing:-.4px}
+.account-list button+button{border-top:1px solid #f3f3f4}
+.account-list svg{flex:none;color:#f95d09}
+.account-list small{margin-left:auto;color:#888;font-weight:400;text-align:right}
+@media(prefers-reduced-motion:no-preference){.account-list{animation:enter .35s ease-out}}
+.next-visit{display:flex;align-items:center;text-align:left;gap:14px;background:#232323;padding:14px;border-radius:20px;margin-bottom:20px;font-weight:600}
+.next-visit small,.visit-head small{color:#999;margin-top:5px;font-weight:400}
+.master-face{width:54px;height:54px;flex:none;border-radius:16px;object-fit:cover;display:grid;place-items:center;background:#171717;color:#ff6410;font-weight:900}
+.home .page.visit-page{padding:0 0 24px}
+.visit-cover{position:relative;height:clamp(215px,39dvh,420px)}
+.visit-cover img{width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(black 52%,transparent)}
+.visit-cover button{position:absolute;top:18px;left:var(--edge);background:#0007;color:white;font-size:26px;width:42px;height:42px;border-radius:50%}
+.visit-info{position:relative;margin:-78px var(--edge) 0}
+.visit-info .master-face{height:100px;width:100px;border:4px solid white;border-radius:28px;box-shadow:0 5px 16px #0001}
+.visit-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 25px}
+.visit-head div{flex:1}
+.visit-head strong,.visit-info h2{font-size:23px;letter-spacing:-.8px}
+.visit-head a{padding:12px;background:#f4f4f6;color:black;border-radius:30px;font-size:13px;font-weight:600;text-decoration:none}
+.visit-info .row b{white-space:nowrap}
+.visit-page>p{margin-inline:var(--edge)}
+dialog.notice{margin:auto;width:min(88%,380px);padding:24px;border-radius:25px;text-align:center;background:white;color:#111;overflow-wrap:anywhere}
+.notice p{white-space:pre-wrap;margin:12px auto;color:#666}
+.notice button,.cancel-visit{width:100%;padding:16px;background:#f3f3f5;border-radius:16px;margin-top:12px;font-weight:600}
+.notice .cancel-visit,.cancel-visit{background:#e73232;color:white}
+.notice small{margin-top:20px;color:#777}
+.notice a{color:#e55306}
+.barcode svg{width:100%;height:auto;display:block}
+.visit-head a.calendar-add{flex:0 0 100%;text-align:center;color:#111;padding:14px;font-size:15px}
+.visit-head button.calendar-add,.visit-head .notice a{display:block;width:100%;padding:14px;background:#f4f4f6;border-radius:24px;font-size:15px;font-weight:600;color:#111}.visit-head .notice a{margin-top:10px}
+.phone-options a{display:block;padding:14px;border-radius:16px;background:#f95d09;color:#fff;text-decoration:none;font-weight:600}
+.phone-options a:first-child{background:none;color:#111;font-size:23px;user-select:text;-webkit-user-select:text}

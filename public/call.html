@@ -1,0 +1,12 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Позвонить в BETONE</title>
+<style>body{background:#101010;color:white;font:18px system-ui;text-align:center;padding:25vh 5vw}h1{color:#ff6410;letter-spacing:-2px}a{display:block;color:white;text-decoration:none;background:#f95d09;margin:24px auto;padding:18px;max-width:320px;border-radius:40px;font-weight:600}</style>
+<h1>BTN.</h1><p>Телефон филиала</p><strong></strong><a hidden>Позвонить</a>
+<script>
+const number=location.hash.slice(1)
+if(/^\+7\d{10}$/.test(number)){
+ document.querySelector('strong').textContent=number
+ const a=document.querySelector('a')
+ a.hidden=false
+ a.href='tel:'+number
+}else document.body.textContent='Не удалось определить номер филиала'
+</script></html>

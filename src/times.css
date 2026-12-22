@@ -1,0 +1,37 @@
+.home .booking{padding:18px 6% 20px}
+.back-link,.weeks button{color:#f95d09;font-size:15px;min-height:40px}
+.home .booking h1{font-size:clamp(26px,7vw,36px);letter-spacing:-1.3px;line-height:1.15;margin:12px 0 20px}
+.booking h1:after{content:'';display:inline-block;width:.27em;height:.27em;border-radius:50%;background:#f95d09;vertical-align:middle;margin-left:.2em}
+.home .booking .cover{height:clamp(145px,23dvh,245px);border-radius:26px}
+.location-info{margin:18px 0}
+.location-info strong{font-size:19px;letter-spacing:-.55px}
+.location-info p{font-size:14px}
+.choices{display:grid;gap:11px}
+.choices button,.choose-master{width:100%;border-radius:21px;padding:17px 20px;text-align:left;background:#101010;color:white;font-weight:600;letter-spacing:-.45px;font-size:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.choices button:nth-child(2),.choose-master{background:#f95d09}
+.choices button:last-child{background:#f2f3f6;color:#111}
+.home .choices small{color:inherit;opacity:.76;font-weight:400;font-size:14px;margin:3px 0 0}
+.choose-master{justify-content:center;margin-bottom:12px}
+.booking .contacts{justify-content:space-around;font-size:15px}
+.calendar header,.weeks{display:flex;justify-content:space-between;align-items:center}
+.home .calendar h1{font-size:48px;text-transform:capitalize}
+.calendar header span{font-size:19px;font-weight:600;text-align:right;color:#717171}
+.home .calendar header small{font-size:17px;margin:0;color:#aaa}
+.week{display:grid;grid-template-columns:repeat(7,1fr)}
+.week button{border-radius:16px;min-height:64px;color:#919196;font-size:20px;letter-spacing:-.6px}
+.home .week small{margin:3px 0 0;font-weight:600;color:inherit;font-size:11px;text-transform:uppercase}
+.week button[aria-pressed=true]{color:black;box-shadow:0 0 0 1px #e6e6e6,0 4px 12px #0000000a;font-weight:600}
+.week button[aria-pressed=true] small{color:#f95d09}
+.weeks{margin:10px 0 20px}
+.weeks button:disabled{color:#aaa}
+.calendar h2{letter-spacing:-.7px;font-size:22px}
+.calendar p{font-size:14px}
+.period{border-top:1px dashed #dedede;padding:19px 0}
+.period h3{margin-bottom:14px;font-size:17px}
+.period>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+.period button{background:#f3f4f7;border-radius:14px;min-height:48px;font-weight:500;font-variant-numeric:tabular-nums}
+.period button[aria-pressed=true]{background:#f95d09;color:white}
+.timer .marker{gap:2px}
+@media(prefers-reduced-motion:no-preference){
+ .large-cut{animation:enter .16s ease-out}
+}

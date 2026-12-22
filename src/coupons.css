@@ -1,0 +1,23 @@
+.tickets{padding-top:10px;min-width:0}
+.tickets h2{font-size:21px;letter-spacing:-.8px;margin:0 0 12px}
+.tickets-rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:-9.5238%;padding:0 9.5238% 18px;scroll-padding-inline:8%}
+.tickets-rail::-webkit-scrollbar{display:none}
+.tickets-rail .ticket{flex:0 0 78%;container-type:inline-size;scroll-snap-align:start;border:0;background:#f3f3f5;min-height:0;border-radius:0;gap:0;color:#f95d09;clip-path:polygon(0 9%,2.5% 0,80% 0,82.5% 9%,85% 0,97.5% 0,100% 9%,100% 91%,97.5% 100%,85% 100%,82.5% 91%,80% 100%,2.5% 100%,0 91%);mask:radial-gradient(circle at left,transparent 2px,black 2.6px) left/52% 16.666% repeat-y,radial-gradient(circle at right,transparent 2px,black 2.6px) right/52% 16.666% repeat-y}
+.ticket .stub{position:relative;width:82.5%;height:27cqw;padding:3cqw 5.5cqw 3cqw;display:flex;flex-direction:column;justify-content:space-between;font-family:inherit}
+.ticket .coupon-logo{display:block;width:34cqw;height:auto;object-fit:contain}
+.ticket.invite .coupon-logo{filter:brightness(0) invert(1)}
+.ticket em{position:absolute;top:4.5cqw;right:5.5cqw;font-style:normal;font-weight:inherit;font-size:3.4cqw;letter-spacing:inherit}
+.stub-line{display:flex;align-items:center;gap:3cqw;font-size:4.55cqw;letter-spacing:inherit;font-weight:inherit;line-height:1.15}
+.stub-line b{font-size:5.2cqw;line-height:1.25;white-space:nowrap;letter-spacing:inherit;font-weight:600}
+.account-list button.ticket .stub-line small{display:block;color:inherit;text-align:left;margin:.3cqw 0 0;font-size:3.4cqw;font-weight:400;letter-spacing:inherit}
+.ticket i{width:17.5%;height:23cqw;border-left:1.5px dashed;display:grid;place-items:center}
+.ticket i:before{content:'';width:6.5cqw;height:19cqw;background:repeating-linear-gradient(currentColor 0 .45cqw,transparent .45cqw .92cqw,currentColor .92cqw 1.15cqw,transparent 1.15cqw 1.7cqw,currentColor 1.7cqw 2.7cqw,transparent 2.7cqw 3.1cqw)}
+.tickets-rail .invite{background:#f95d09;color:#f3f3f5}
+.ticket.invite i{color:#242424}
+.tickets-rail .used{opacity:.5}
+.account-list .coupon-sheet button,.coupon-sheet button{display:block;min-height:0;text-align:center}
+.coupon-sheet .use-ticket,.coupon-sheet button[aria-pressed=true]{background:#f95d09;color:white}
+.coupon-sheet button:disabled{opacity:.5}
+.ticket:not(.invite) .stub-line,.ticket:not(.invite) em{color:#292929}
+
+.ticket .stub-line svg{width:7cqw;height:7cqw;margin-left:auto;color:inherit}

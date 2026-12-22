@@ -1,0 +1,73 @@
+.home.dark-screen{background:#101010;padding-bottom:0}
+.dark-screen .page{display:flex;flex-direction:column;min-height:100%;padding:0;color:white}
+.dark-screen .page h1{font-size:clamp(28px,8vw,42px);letter-spacing:-1.6px;margin:32px 6%}
+.dark-screen .page>.retry{color:#bbb;text-align:left;margin:24px 6% 0}
+.dark-screen .page>.retry+h1{margin-top:14px}
+.dark-screen .page h1+.retry{margin:-16px 6% 28px}
+.directory-header{padding:0 6% 24px}
+.dark-screen .directory-header h1{margin:28px 0 18px}
+.searchbox{display:flex;align-items:center;gap:10px;padding:0 15px;border-radius:17px;background:#272727;color:#aaa}
+.dark-screen .page .searchbox input{flex:1;min-width:0;background:transparent;color:white;padding:14px 0;outline:none}
+.searchbox input::placeholder{color:#aaa}
+.searchbox:focus-within{box-shadow:inset 0 0 0 1px #555}
+.paper,.directory{flex:1;background:white;color:#101010;border-radius:36px 36px 0 0;padding:24px 6% var(--nav-space)}
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));align-content:start;gap:16px;padding:16px 4% calc(var(--nav-space) + 22px)}
+.shop-poster{width:100%;max-width:480px;justify-self:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;aspect-ratio:1.2;background:#303234 center/cover;color:white;box-shadow:0 19px 24px -19px #362b2088}
+.shop-poster:before,.shop-poster:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.shop-poster:before{content:'';z-index:-2;background:linear-gradient(transparent 25%,#0007 60%,#000d)}
+.shop-poster:after{content:'';z-index:-1;background:inherit;filter:blur(20px) brightness(.42);transform:scale(1.14);mask-image:linear-gradient(transparent 54%,black 84%)}
+.poster-title{font-size:clamp(24px,6.6vw,34px);letter-spacing:-1.2px;width:88%;text-align:left;margin-bottom:6px;font-weight:600}
+.home .poster-title small{display:block;margin-top:5px;color:#fffd;font-size:15px;letter-spacing:-.3px;font-weight:400}
+.poster-bottom,.poster-address{display:flex;align-items:center;gap:6px}
+.poster-bottom{width:88%;justify-content:space-between;margin-bottom:5%;font-size:clamp(13px,3.4vw,16px);letter-spacing:-.35px}
+.poster-address{text-align:left}
+.poster-address svg{flex:none}
+.more{background:white;color:#141414;font-weight:600;white-space:nowrap;border-radius:18px;padding:16px 5%}
+.paper h2{font-size:20px;margin:18px 0}
+.preference span{width:46px;background:#ddd;border-radius:25px;padding:3px}
+.preference span:before{content:'';display:block;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}
+.preference[aria-checked=true] span{background:#f95d09}
+.preference[aria-checked=true] span:before{transform:translateX(18px)}
+.identity-row .brand{margin-right:auto}
+@media(prefers-reduced-motion:no-preference){
+ .preference span:before{transition:transform .2s}
+}
+.directory-title,.view-switch,.map-row,.roster header{display:flex;align-items:center;justify-content:space-between}
+.directory-title{margin:24px 0 18px}
+.dark-screen .directory-title h1{margin:0;font-size:clamp(23px,7vw,38px)}
+.view-switch{background:#282828;padding:3px;border-radius:16px}
+.view-switch button{display:grid;place-items:center;width:42px;height:38px;border-radius:13px;color:#bbb}
+.view-switch [aria-pressed=true],.map-row b,.master-action{color:white;background:#f95d09}
+.shop-map{display:block;width:100%;border:0;height:clamp(470px,60dvh,580px);border-radius:20px;isolation:isolate;z-index:0}
+.map-row b{display:grid;place-items:center;border-radius:50%;font:bold 16px Inter,sans-serif}
+.map-row{width:100%;padding:14px 0;gap:12px;border-bottom:1px solid #eee}
+.map-row b{width:30px;height:30px}
+.map-row span{text-align:left;flex:1;font-weight:600}
+.map-row small{display:block;color:#777;margin-top:3px;font-weight:400}
+dialog.masters{width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0;overflow:auto}
+.roster{max-width:760px;margin:auto;padding:calc(18px + var(--top)) 5% calc(26px + var(--bottom))}
+.roster header{margin-bottom:20px;letter-spacing:-.8px}
+.roster header span{display:block;font-size:17px;font-weight:500;color:#717175;margin-top:4px}
+.roster header button,.artist-back{width:42px;height:42px;border-radius:50%;background:#f2f2f4;font-size:26px}
+.master-action{display:block;width:100%;padding:17px;border-radius:18px;font-weight:600;font-size:17px}
+.master-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.master-grid button,.artist-photo{position:relative;overflow:hidden;background:#323236;aspect-ratio:1;color:white}
+.master-grid button{border-radius:19px;text-align:left}
+.master-grid [aria-pressed=true]{outline:3px solid #f95d09}
+.master-grid img,.artist-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.master-grid span{position:absolute;inset:auto 0 0;padding:24% 7% 7%;background:linear-gradient(transparent,#000b 57%,#000e);font-weight:650;font-size:clamp(14px,4vw,20px);letter-spacing:-.45px}
+.master-grid small{display:block;margin-top:3px;font-size:.74em;font-weight:450;color:#eee}
+.artist{background:#090909;color:white;min-height:100%;display:flex;flex-direction:column;position:relative}
+.artist-photo{width:100%;max-height:64dvh;transform-origin:top left;filter:grayscale(1)}
+.artist-photo:after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#090909)}
+.artist-back{position:absolute;top:calc(18px + var(--top));left:5%;background:#15151566;border:1px solid #fff5;font-size:32px;line-height:1;padding-bottom:5px}
+.artist-info{position:relative;margin:-84px 6% 20px;line-height:1.45;overflow-wrap:anywhere}
+.artist-info h2{font-size:clamp(26px,7vw,38px);letter-spacing:-1px}
+.artist-info p{white-space:pre-line;color:#ccc;margin:8px 0 16px}
+.artist-info div{border-radius:14px;background:#191919;padding:16px;font-size:14px}
+.artist-info h3{margin-top:24px}
+.artist footer{position:sticky;bottom:0;background:#090909;margin-top:auto;padding:12px 5% calc(18px + var(--bottom))}
+@media(prefers-reduced-motion:no-preference){
+ .artist-info{animation:artist-in .24s .1s both}
+ @keyframes artist-in{from{opacity:0;transform:translateY(12px)}}
+}

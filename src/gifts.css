@@ -1,0 +1,53 @@
+dialog.giftbox{height:calc(94dvh - var(--top));max-height:calc(94dvh - var(--top));background:white;color:#111;scroll-padding-bottom:100px}
+.giftbox[open]{display:flex;flex-direction:column}
+.giftbox>*{flex:none;padding:0 5%}
+.giftbox header{display:flex;align-items:center;justify-content:space-between;padding-block:16px;letter-spacing:-.6px}
+.giftbox header button{width:36px;height:36px;background:#f4f4f6;border-radius:50%;font-size:22px}
+.giftsteps,.designs,.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.giftsteps button{color:#777;border-top:3px solid #eee;padding:8px 0 16px;font-size:13px;font-weight:550}
+.giftsteps [aria-current]{color:#e44e00;border-color:#f95d09}
+.giftpreview,.designs img{width:100%;aspect-ratio:756/458;object-fit:cover;border-radius:16px}
+.giftpreview{max-height:29dvh;object-fit:contain}
+.giftbox h2{margin:18px 0 14px;font-size:22px;letter-spacing:-.85px}
+.designs button{border-radius:10px;padding:2px;border:2px solid transparent}
+.designs img{border-radius:6px}
+.designs [aria-pressed=true]{border-color:#f95d09}
+.amounts{grid-template-columns:repeat(3,1fr)}
+.targets{grid-template-columns:1fr 1fr}
+.amounts button,.giftbox input,.giftbox textarea{background:#f5f5f6;border-radius:13px;padding:14px 5px;font-weight:600;font-size:15px}
+.amounts [aria-pressed=true]{background:#171717;color:white}
+.giftbox label{display:block;font-size:14px;margin-top:16px}
+.giftbox input,.giftbox textarea{display:block;width:100%;border:0;font:inherit;font-size:16px;padding:13px;margin-top:6px}
+.giftbox p{font-size:14px;line-height:1.45;color:#606060;margin:12px 0;overflow-wrap:anywhere}
+.giftbox footer{position:sticky;bottom:0;background:white;margin-top:auto;padding-block:14px calc(14px + var(--bottom))}
+.giftbox footer button{background:#f95d09;color:white;font-weight:650;width:100%;border-radius:18px;padding:17px}
+.giftbox footer a{color:#bd4100}
+.designs img{aspect-ratio:1;object-fit:contain;background:#f6f6f6}.giftbox footer{box-shadow:0 -8px 18px #00000008}
+.gift-gallery{margin:26px 0 0}
+.gift-gallery h2{margin:0 var(--edge) 14px;font-size:21px;letter-spacing:-.8px}
+.gift-gallery>.retry,.gift-gallery>p{margin-left:var(--edge)}
+.gift-rail{--card:min(79vw,396px);display:flex;gap:12px;padding:0 var(--edge);scroll-padding-left:var(--edge);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.gift-rail::-webkit-scrollbar{display:none}
+.gift-rail button{flex:0 0 var(--card);aspect-ratio:1;position:relative;overflow:hidden;border-radius:22px;scroll-snap-align:start;background:#f1f1f1;isolation:isolate}
+.gift-rail button:last-child{margin-right:max(0px,100% - var(--card))}
+.gift-rail img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.gift-pages{position:relative;margin:5px var(--edge) 0}
+.gift-pages small{position:absolute;right:0;align-self:center;color:#777;font-variant-numeric:tabular-nums}
+.home .timer{position:relative;padding-top:12px}
+.demo-label{position:absolute;left:9%;top:14%;font-size:11px;color:#ccc}
+@media(prefers-reduced-motion:no-preference){
+ .gift-rail .current img{animation:gift-drift 7s ease-in-out infinite alternate}
+ .gift-rail .current:after{content:'';position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#fff2 43%,#fff6 50%,#fff1 57%,transparent 70%);animation:gift-light 5s ease-in-out infinite;pointer-events:none}
+ @keyframes gift-drift{to{transform:scale(1.035) translateY(-.5%)}}
+ @keyframes gift-light{0%,20%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+}
+.home dialog.giftbox,.home .giftbox footer{background:#090909;color:white;color-scheme:dark}
+.home .giftbox header button,.home .giftbox input,.home .giftbox textarea,.home .amounts button:not([aria-pressed=true]){background:#242426;color:white}
+.home .giftbox input,.home .giftbox textarea{padding-inline:15px;outline-color:#f95d09}
+.home .giftbox p{color:#bbb}
+.giftsteps button:not([aria-current]){border-color:#333;color:#aaa}
+.giftbox.choosing section{position:relative}
+.scale{position:absolute;top:52%;right:5%;transform:translateY(-50%);display:grid;justify-items:end;gap:4px;pointer-events:none}
+.scale i{background:#555;width:7px;height:2px;border-radius:4px;transition:width .15s,background .15s}
+.scale i.current{width:18px;background:#ff6617}
+.design-wheel button{transition:opacity .15s}

@@ -1,0 +1,34 @@
+.book{margin:24px var(--edge) 0}
+.book-toggle{display:flex;align-items:center;width:100%;text-align:left;background:#f6f6f8;border-radius:26px;padding:24px 6%;gap:7%;font-size:21px;font-weight:650;letter-spacing:-.7px}
+.book-toggle small{font-size:14px;color:#777;font-weight:400;margin-top:5px}
+.book-toggle b{margin-left:auto;color:#888}
+.folder{position:relative;width:45%;max-width:215px;aspect-ratio:1.28;filter:drop-shadow(0 10px 6px #f95d0935)}
+.folder:before{content:'';position:absolute;inset:2% 5% 3%;background:linear-gradient(#f95d09,#f95d09);border-radius:13%;box-shadow:inset 0 1px 5px #fff8}
+.folder img{position:absolute;left:43%;top:12%;width:43%;height:74%;object-fit:cover;border-radius:10%;transform:rotate(9deg);box-shadow:0 1px 4px #0003;background:white}
+.folder img:nth-of-type(2){left:30%;top:5%;transform:none}
+.folder img:nth-of-type(3){left:15%;top:3%;transform:rotate(-10deg)}
+.glass{position:absolute;inset:29% 0 0;clip-path:url(#pocket);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:linear-gradient(100deg,#fff6,#2222 14%,#fff3 58%,#2223 83%,#fff5),linear-gradient(#f95d0978,#f95d09f5)}
+
+@keyframes liftPhoto{
+ 0%,30%,100%{translate:0 0}
+ 14%,16%{translate:0 -17%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .folder img{animation:liftPhoto 5.4s ease-in-out infinite}
+ .folder img:nth-of-type(2){animation-delay:1.8s}
+ .folder img:nth-of-type(1){animation-delay:3.6s}
+ .book:has(dialog[open]) .folder img{animation-play-state:paused}
+}
+body:has(.gallery[open]){overflow:hidden}
+dialog.gallery{margin:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;background:#fff;color:#111}
+.gallery-body{height:100%;min-height:480px;max-width:660px;margin:auto;padding:calc(14px + var(--top)) var(--edge) calc(14px + var(--bottom));display:flex;flex-direction:column;gap:clamp(9px,1.65dvh,18px)}
+.gallery header,.cut-title{display:flex;align-items:center;justify-content:space-between}
+.gallery header h2{font-size:30px;letter-spacing:-1.3px}
+.gallery header button{background:#f3f3f5;border-radius:50%;width:40px;height:40px;font-size:23px}
+.portrait{flex:1;min-height:0;display:grid;place-items:center;grid-template-rows:100%;touch-action:pan-y}
+.large-cut{height:100%;max-width:100%;object-fit:contain;border-radius:22px}
+.cut-title strong{font-size:clamp(21px,5vw,27px);letter-spacing:-.8px}
+.cut-title span{color:#777;font-size:14px;white-space:nowrap}
+.cuts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:none}
+.cuts button{flex:none;padding:13px 19px;background:#f4f4f6;color:#111;border-radius:50px;font-weight:600;text-transform:capitalize}
+.cuts button[aria-pressed=true]{color:white;background:#f95d09}

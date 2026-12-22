@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#ffffff"/><meta name="description" content="BETONE — барбершоп в Москве и области. Услуги, мастера и ваш стиль."/><title>BETONE — Барбершоп</title>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<style>
+#launch{position:fixed;inset:0;z-index:9999;background:#101010;display:grid;place-content:center;justify-items:center;gap:26px;transition:opacity .28s ease}
+#launch img{width:clamp(128px,38vw,180px);height:auto}
+#launch span{display:block;width:90px;height:3px;background:#303030;border-radius:3px;overflow:hidden}
+#launch span:before{content:'';display:block;width:50%;height:100%;border-radius:3px;background:#f95d09;animation:loading 1s ease-in-out infinite alternate}
+@keyframes loading{to{transform:translateX(100%)}}
+#launch.done{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#launch{transition:none}#launch span:before{animation:none;width:100%}}
+</style></head>
+<body>
+<div id="launch" role="status" aria-label="Загрузка BETONE"><img src="/btn.svg" alt="BETONE"/><span></span></div>
+<div id="root"></div>
+
+<script type="module" src="/src/main.tsx"></script>
+</body></html>

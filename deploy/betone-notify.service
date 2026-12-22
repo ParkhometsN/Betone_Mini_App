@@ -1,0 +1,14 @@
+[Unit]
+Description=Betone demo confirmation
+After=network.target
+[Service]
+DynamicUser=yes
+StateDirectory=betone-notify
+WorkingDirectory=/opt/betone-miniapp
+EnvironmentFile=/etc/betone-notify.env
+ExecStart=/usr/bin/python3 -B notify.py
+ProtectSystem=strict
+NoNewPrivileges=yes
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target
