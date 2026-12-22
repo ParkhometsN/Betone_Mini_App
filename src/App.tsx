@@ -118,7 +118,7 @@ export function App(){
   dialog.current?.scrollTo(0,0);
  }
  const user=window.Telegram?.WebApp?.initDataUnsafe?.user;
- const initials=user?`${user.first_name[0]||''}${user.last_name?.[0]||''}`:'Б';
+ const initials=user?`${user.first_name?.[0]||''}${user.last_name?.[0]||''}`:'Б';
  const fullName=user?[user.first_name,user.last_name].filter(Boolean).join(' '):'Профиль';
  const avatar=<span className="user-avatar">{user?.photo_url&&!avatarError?<img src={user.photo_url} alt="" onError={()=>setAvatarError(true)}/>:initials}</span>;
  const identity=<span className="identity"><span>{fullName}</span>{avatar}</span>;
