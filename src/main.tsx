@@ -49,7 +49,17 @@ async function syncReset(){
   return true
  }catch{return false}
 }
-syncReset().then(renderApp)
+// Start even when Telegram never returns the reset marker.
+let started=false
+function startOnce(){
+ if(!started){started=true;renderApp()}
+}
+const startup=setTimeout(startOnce,900)
+syncReset().then(changed=>{
+ clearTimeout(startup)
+ if(started&&changed)renderApp()
+ else startOnce()
+})
 document.addEventListener('visibilitychange',async()=>{
  if(!document.hidden&&await syncReset())renderApp()
 })
