@@ -1,3 +1,4 @@
+import {cloud,preview} from './cloud'
 import {invitation} from './Coupons'
 import {Phone} from './Phone';
 import {Incoming} from './GiftLink';
@@ -56,7 +57,7 @@ export function App(){
   const initData=window.Telegram?.WebApp?.initData;
   if(!initData){setStatus('Сохранено на этом устройстве. Уведомления доступны при записи из Telegram.');return}
   setStatus('Отправляем подтверждение…')
-  fetch('/api/demo-visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,branch:shop.id,names:selected,master:a.master,time:a.end,tier})}).then(r=>setStatus(r.ok?'Подтверждение отправлено в Telegram.':'Запись сохранена. Не удалось отправить сообщение в Telegram.')).catch(()=>setStatus('Нет связи с Telegram. Запись сохранена.'))
+  cloud<{ok:boolean}>('visit',{branch:shop.id,names:selected,master:a.master,time:a.end,tier}).then(r=>setStatus(r.ok?'Подтверждение отправлено в Telegram.':'Запись сохранена. Не удалось отправить сообщение в Telegram.')).catch(()=>setStatus('Нет связи с Telegram. Запись сохранена.'))
  }
  const [category,setCategory]=useState('');
  function go(next:Page){

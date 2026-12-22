@@ -1,13 +1,9 @@
+import {cloud,preview} from './cloud'
 import {useEffect,useRef,useState} from 'react'
 import {rub,type Gift} from './Demo'
 
 export async function giftLink(path:string,sum:number,code:string,note:string){
- const bytes=new TextEncoder().encode(JSON.stringify([path,sum,code,note]))
- const data=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
- const tg=window.Telegram?.WebApp
- const response=await fetch('/api/demo-gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payload:data,initData:tg?.initData})})
- if(!response.ok)throw Error()
- return await response.json() as {link:string;prepared?:string}
+ return cloud<{link:string;prepared?:string}>('demo',{gift:[path,sum,code,note]})
 }
 function readGift(){
  const gift=new URLSearchParams(location.search).get('gift')
@@ -18,13 +14,17 @@ function readGift(){
   const [path,sum,code,note]=JSON.parse(new TextDecoder().decode(bytes))
   if(typeof path!=='string'||!/^\/upload\/[\w/-]+\.(jpg|jpeg|png|webp)$/i.test(path)||
    !Number.isSafeInteger(sum)||sum<1||typeof code!=='string'||!/^DEMO\d{10}$/.test(code)||typeof note!=='string'||note.length>500)return
-  return {gift:{image:'https://betonebarber.ru'+path,value:rub(sum),self:true,received:true,code},note}
+  return {gift:{image:preview(path),value:rub(sum),self:true,received:true,code},note}
  }catch{return}
 }
 export function Incoming({accept}:{accept:(g:Gift)=>void}){
  const [data,set]=useState(readGift)
  const ref=useRef<HTMLDialogElement>(null)
  useEffect(()=>{
+  const present=new URLSearchParams(location.search).get('present')
+  if(present)cloud<{gift:[string,number,string,string]|null}>('demo',{present}).then(({gift})=>{
+   if(gift)set({gift:{image:preview(gift[0]),value:rub(gift[1]),self:true,received:true,code:gift[2]},note:gift[3]})
+  }).catch(()=>{})
   const update=()=>set(readGift())
   window.addEventListener('hashchange',update)
   return ()=>window.removeEventListener('hashchange',update)
@@ -34,6 +34,6 @@ export function Incoming({accept}:{accept:(g:Gift)=>void}){
  return <dialog className="notice" ref={ref} onCancel={()=>set(undefined)}>
   <h2>Вам подарок!</h2><p>{data.note||'Поздравляем!'}</p>
   <b>Демосертификат BETONE · {data.gift.value}</b>
-  <button onClick={()=>{accept(data.gift);set(undefined);const url=new URL(location.href);url.searchParams.delete('gift');if(url.hash.startsWith('#gift_'))url.hash='';history.replaceState(null,'',url)}}>Продолжить</button>
+  <button onClick={()=>{accept(data.gift);set(undefined);const url=new URL(location.href);url.searchParams.delete('gift');url.searchParams.delete('present');if(url.hash.startsWith('#gift_'))url.hash='';history.replaceState(null,'',url)}}>Продолжить</button>
  </dialog>
 }

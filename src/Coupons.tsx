@@ -1,3 +1,4 @@
+import {cloud,preview} from './cloud'
 import {useEffect,useRef,useState} from 'react'
 import type {Appointment} from './Countdown'
 import {rub} from './Demo'
@@ -14,6 +15,7 @@ const descriptions={
 }
 async function request(data:object={}):Promise<Wallet>{
  const initData=window.Telegram?.WebApp?.initData
+ if(!import.meta.env.DEV||initData)return cloud<Wallet>('demo',{coupon:true,...data})
  let guest=localStorage.getItem('betone.demo.guest')
  if(!guest){guest=crypto.randomUUID();localStorage.setItem('betone.demo.guest',guest)}
  const r=await fetch(import.meta.env.DEV?'/api/local-coupon':'/api/demo-gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({coupon:true,initData,guest,...data})})

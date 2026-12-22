@@ -1,3 +1,4 @@
+import {cloud,preview} from './cloud'
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {App} from './App';
@@ -36,10 +37,7 @@ const userId=tg?.initDataUnsafe?.user?.id
 async function syncReset(){
  if(!userId||!tg?.initData)return false
  try{
-  const response=await fetch('/api/demo-gift',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({checkReset:true,initData:tg.initData}),signal:AbortSignal.timeout(5000)})
-  if(!response.ok)return false
-  const {version}=await response.json()
+  const {version}=await cloud<{version:number}>('demo',{checkReset:true})
   const prefix='betone.demo.'+userId+'.'
   const marker='betone.reset.'+userId
   if(!Number.isSafeInteger(version)||version<=Number(localStorage.getItem(marker)))return false

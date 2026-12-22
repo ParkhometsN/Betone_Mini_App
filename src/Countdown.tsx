@@ -64,10 +64,10 @@ export function Visit({item,back,cancel,done}:{done:(v:Appointment)=>void;item:A
  </>
 }
 function calendarFile(item:Appointment){
- const fields=[item.end,item.start,item.service,item.master,item.shop,item.address,item.total]
- const bytes=new TextEncoder().encode(JSON.stringify(fields))
- const data=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
- return location.origin+'/api/visit.ics?'+data
+ const stamp=(n:number)=>new Date(n).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ const clean=(t:string)=>t.replace(/([\\,;])/g,'\\$1').replace(/[\r\n]+/g,' ')
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BETONE//RU','BEGIN:VEVENT','UID:'+item.start+'@betone','DTSTAMP:'+stamp(item.start),'DTSTART:'+stamp(item.end),'DTEND:'+stamp(item.end+3600000),'SUMMARY:'+clean(item.service+' · '+item.master+' · BETONE (демо)'),'LOCATION:'+clean(item.address),'DESCRIPTION:'+clean(item.shop+' · '+item.total+' · Без брони'),'END:VEVENT','END:VCALENDAR','']
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'))
 }
 function CalendarAction({item}:{item:Appointment}){
  const ref=useRef<HTMLDialogElement>(null)
@@ -82,6 +82,7 @@ function CalendarAction({item}:{item:Appointment}){
  })
  function open(event:React.MouseEvent<HTMLAnchorElement>){
   ref.current?.close()
+  if(event.currentTarget.protocol==='data:'){event.currentTarget.download='betone.ics';return}
   if(tg?.initData&&tg.openLink&&tg.isVersionAtLeast('6.1')){
    event.preventDefault()
    try{tg.openLink(event.currentTarget.href)}catch{window.open(event.currentTarget.href,'_blank')}
